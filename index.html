@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <style>
+/* 1. Универсальный селектор */
+* {
+    color: inherit;
+    box-sizing: border-box;
+}
+
+/* 2. Селекторы по тегу */
+body {
+    color: black;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f5f5f5; /* Светло-серый фон для всей страницы */
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    color: red;
+    text-align: center; /* Центрируем заголовок */
+}
+
+h2 {
+    color: orange;
+}
+
+h3 {
+    color: pink;
+}
+
+p {
+    color: purple;
+}
+
+li {
+    color: gray;
+}
+
+button {
+    color: black;
+}
+
+input {
+    color: white;
+}
+
+/* 3. Селекторы по классу */
+.main-title {
+    color: red;
+    text-align: center; /* Центрируем заголовок */
+}
+
+.link {
+    color: green;
+}
+
+.special-link {
+    color: blue;
+}
+
+.post {
+    color: orange;
+}
+
+.highlighted {
+    color: black;
+}
+
+.note {
+    color: maroon;
+}
+
+.submit-btn {
+    color: black;
+    display: block; /* Делаем кнопку блочным элементом */
+    margin: 0 auto; /* Центрируем кнопку */
+}
+
+/* 4. Селекторы по идентификатору */
+#first-post {
+    color: orange;
+}
+
+#name {
+    color: white;
+}
+
+/* 5. Атрибутные селекторы */
+[href="#"] {
+    color: green;
+}
+
+[placeholder="Белый"] {
+    color: white;
+}
+
+/* 6. Псевдоклассы и псевдоэлементы */
+.link:hover {
+    color: darkgreen;
+}
+
+.submit-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.nav-list li:nth-child(2) a {
+    color: blue;
+}
+
+.color-list li:nth-child(2) {
+    color: rgb(131, 78, 31);
+}
+
+.post:nth-child(2) h2 {
+    color: purple;
+}
+
+.post:nth-child(2) p {
+    color: purple;
+}
+
+.widget:first-child h3 {
+    color: pink;
+}
+
+.widget:last-child h3 {
+    color: maroon;
+}
+
+/* Стили для цветов в навигации */
+.nav-list li:nth-child(1) a {
+    color: green;
+}
+
+.nav-list li:nth-child(3) a {
+    color: yellow;
+}
+
+/* Стили для текста в постах - наследование цвета от заголовков */
+.post h2,
+.post h2 + p {
+    color: inherit;
+}
+
+#first-post,
+#first-post h2,
+#first-post p {
+    color: orange;
+}
+
+.post:nth-child(2),
+.post:nth-child(2) h2,
+.post:nth-child(2) p {
+    color: purple;
+}
+
+/* 7. Селекторы потомков */
+.nav-list li a {
+    text-decoration: none;
+}
+
+.content article p {
+    margin-top: 10px;
+}
+
+.sidebar .widget ul li {
+    margin-bottom: 5px;
+}
+
+.form label {
+    display: block;
+    margin-bottom: 5px;
+    text-align: center; /* Центрируем текст label */
+}
+
+/* 8. Селекторы соседей */
+h2 + p {
+    margin-top: 10px;
+}
+
+.widget h3 + ul {
+    margin-top: 10px;
+}
+
+.widget h3 + p {
+    margin-top: 10px;
+}
+
+.form label + input {
+    margin-bottom: 10px;
+}
+
+input + button {
+    margin-left: 10px;
+}
+
+/* Дополнительные стили для улучшения внешнего вида */
+header {
+    background-color: white;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+    text-align: center; /* Центрируем содержимое header */
+}
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+    text-align: center; /* Центрируем навигацию */
+}
+
+.nav-list li {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+/* Единый стиль для content и sidebar */
+.content,
+.sidebar {
+    padding: 20px;
+    background-color: white; /* Белый фон для контента */
+    margin: 20px auto; /* Центрируем блок и добавляем отступы */
+    max-width: 1200px; /* Ограничиваем ширину */
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 1px solid #e0e0e0;
+}
+
+.post {
+    margin-bottom: 30px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.widget {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: white;
+    border-radius: 5px;
+    border: 1px solid #f0f0f0;
+}
+
+footer {
+    padding: 20px;
+    background-color: #333;
+    color: white;
+    text-align: center; /* Центрируем содержимое footer */
+}
+
+.form {
+    text-align: center; /* Центрируем форму */
+}
+
+.form input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #333;
+    display: block; /* Делаем input блочным элементом */
+    margin: 0 auto 10px auto; /* Центрируем input и добавляем отступ снизу */
+    width: 200px; /* Фиксируем ширину для лучшего вида */
+}
+
+.form button {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    cursor: pointer;
+    display: block; /* Делаем кнопку блочным элементом */
+    margin: 0 auto; /* Центрируем кнопку */
+}
+
+/* Центрируем основной контейнер с постами и сайдбаром */
+body > *:not(header):not(footer) {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+    </style>
+
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Лабораторная работа: Селекторы CSS</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <header>
+ <h1 class="main-title">Красный</h1>
+ <nav>
+ <ul class="nav-list">
+ <li><a href="#" class="link">Зеленый</a></li>
+ <li><a href="#" class="link special-link">Синий</a></li>
+ <li><a href="#" class="link">Желтый</a></li>
+ </ul>
+ </nav>
+ </header>
+
+ <section class="content">
+ <article class="post" id="first-post">
+ <h2>Пост 1: Оранжевый</h2>
+ <p>Этот блок текста должен стать оранжевым.</p>
+ </article>
+
+ <article class="post">
+ <h2>Пост 2: Фиолетовый</h2>
+ <p>Этот блок текста должен стать фиолетовым.</p>
+ </article>
+ </section>
+ <section class="sidebar">
+ <div class="widget">
+ <h3>Розовый</h3>
+ <ul class="color-list">
+ <li>Цвет: Серый</li>
+ <li>Цвет: Коричневый</li>
+ <li class="highlighted">Цвет: Черный</li>
+ </ul>
+ </div>
+ <div class="widget important-widget">
+ <h3>Бордовый</h3>
+ <p class="note">Этот текст должен стать бордовым.</p>
+ </div>
+ </section>
+ <footer>
+ <form action="#" class="form">
+ <label for="name">Введите имя:</label>
+ <input type="text" id="name" placeholder="Белый">
+ <button type="submit" class="submit-btn">Черный</button>
+ </form>
+ </footer>
+</body>
+</html>
